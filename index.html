@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A-Yarr Characters</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#100e0c;
+  --panel:#191511;
+  --panel2:#211c16;
+  --gold:#c5a46b;
+  --gold2:#e4c995;
+  --cream:#eee5d5;
+  --muted:#a69a87;
+  --border:rgba(197,164,107,.22);
+  --red:#bd7770;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+button,input,textarea,select { font:inherit; }
+button { cursor:pointer; }
+.app { display:flex; min-height:100vh; }
+.sidebar {
+  width:245px;
+  background:#15120f;
+  border-right:1px solid var(--border);
+  padding:28px 19px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+}
+.brand { padding:5px 10px 30px; border-bottom:1px solid var(--border); }
+.brand-name { font:600 36px 'Cormorant Garamond',serif; color:var(--gold2); }
+.brand-sub { font-size:9px; letter-spacing:3px; color:var(--muted); }
+.nav-label { color:#756b5d; font-size:9px; letter-spacing:2px; margin:28px 10px 12px; }
+.nav-btn {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 12px;
+  color:var(--muted);
+  background:none;
+  border:0;
+  border-radius:4px;
+  width:100%;
+  text-align:left;
+  margin-bottom:5px;
+  font-size:12px;
+}
+.nav-btn:hover,.nav-btn.active { background:rgba(197,164,107,.1); color:var(--gold2); }
+.nav-icon { width:20px; text-align:center; font-size:16px; }
+.sidebar-bottom {
+  margin-top:auto;
+  padding:15px 10px 0;
+  border-top:1px solid var(--border);
+  color:#756b5d;
+  font-size:10px;
+  line-height:1.8;
+}
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:32px 42px 55px;
+  max-width:1600px;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:42px;
+}
+.breadcrumb { color:var(--muted); font-size:10px; letter-spacing:1.5px; }
+.top-actions { display:flex; gap:8px; }
+.btn {
+  padding:11px 16px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#17120c;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+.btn:hover { background:var(--gold2); }
+.btn-outline { background:transparent; color:var(--gold2); }
+.btn-outline:hover { background:rgba(197,164,107,.1); }
+.btn-danger { background:transparent; color:var(--red); border-color:rgba(189,119,112,.5); }
+.btn-danger:hover { background:rgba(189,119,112,.1); }
+.page { display:none; }
+.page.active { display:block; }
+.eyebrow { color:var(--gold); font-size:9px; letter-spacing:3px; margin-bottom:12px; }
+h1,h2,h3 { font-family:'Cormorant Garamond',serif; font-weight:500; }
+.page-title { font-size:48px; line-height:1; margin-bottom:13px; }
+.page-desc { color:var(--muted); font-size:12px; line-height:1.8; max-width:650px; }
+.hero {
+  padding:42px;
+  background:linear-gradient(110deg,rgba(16,14,12,.98),rgba(25,21,17,.86)),radial-gradient(circle at 85% 20%,#66502d,transparent 45%);
+  border:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.hero:after {
+  content:"✦";
+  position:absolute;
+  right:50px;
+  top:20px;
+  font-size:145px;
+  color:rgba(197,164,107,.08);
+}
+.hero h1 { font-size:65px; color:var(--gold2); max-width:650px; line-height:.95; margin-bottom:18px; }
+.hero p { color:var(--muted); max-width:450px; font-size:12px; line-height:1.8; }
+.hero .btn { margin-top:24px; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin-bottom:35px; }
+.stat-card { padding:20px; background:var(--panel); border:1px solid var(--border); }
+.stat-label { color:var(--muted); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; }
+.stat-number { font:42px 'Cormorant Garamond',serif; color:var(--gold2); margin-top:8px; }
+.section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:27px 0 17px; }
+.section-head h2 { font-size:29px; }
+.character-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.character-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:19px;
+  transition:.2s;
+  cursor:pointer;
+  min-width:0;
+}
+.character-card:hover { border-color:var(--gold); transform:translateY(-3px); }
+.avatar {
+  width:50px;
+  height:50px;
+  border:1px solid var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold2);
+  font:24px 'Cormorant Garamond',serif;
+  background:rgba(197,164,107,.08);
+  margin-bottom:15px;
+}
+.character-card h3 { font-size:25px; margin-bottom:5px; }
+.character-meta { color:var(--gold); font-size:9px; letter-spacing:1px; margin-bottom:11px; text-transform:uppercase; }
+.character-description { color:var(--muted); font-size:11px; line-height:1.7; min-height:38px; }
+.tag {
+  display:inline-block;
+  padding:5px 8px;
+  background:rgba(197,164,107,.1);
+  border:1px solid var(--border);
+  color:var(--gold2);
+  font-size:9px;
+  margin:11px 5px 0 0;
+}
+.toolbar { display:flex; gap:9px; margin:23px 0; flex-wrap:wrap; }
+.search {
+  flex:1;
+  min-width:180px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:12px 14px;
+  color:var(--cream);
+  outline:none;
+}
+input,textarea,select {
+  background:#100e0c;
+  border:1px solid var(--border);
+  color:var(--cream);
+  padding:11px 12px;
+  width:100%;
+  outline:none;
+  border-radius:2px;
+}
+input:focus,textarea:focus,select:focus { border-color:var(--gold); }
+select option { background:#191511; }
+.empty {
+  padding:45px 18px;
+  text-align:center;
+  border:1px dashed var(--border);
+  color:var(--muted);
+  grid-column:1/-1;
+}
+.empty h3 { color:var(--gold2); font-size:27px; margin-bottom:8px; }
+.empty p { font-size:11px; line-height:1.7; }
+.tree-intro {
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin:23px 0;
+}
+.tree-toolbar { display:grid; grid-template-columns:1fr 1fr auto; gap:10px; margin-bottom:18px; }
+.tree-area {
+  background:radial-gradient(circle at center,rgba(197,164,107,.07),transparent 60%),var(--panel);
+  border:1px solid var(--border);
+  padding:28px 15px;
+  min-height:270px;
+  overflow:auto;
+  text-align:center;
+}
+.tree-generation { margin:15px 0 22px; }
+.tree-generation-label { color:var(--muted); font-size:9px; letter-spacing:2px; margin-bottom:10px; }
+.tree-row { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; }
+.tree-node {
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#211c16;
+  border:1px solid var(--gold);
+  padding:13px 17px;
+  min-width:135px;
+  max-width:190px;
+  min-height:68px;
+  cursor:pointer;
+  transition:.2s;
+  position:relative;
+}
+.tree-node:hover,.tree-node.selected { background:#382c1d; box-shadow:0 0 18px rgba(197,164,107,.15); }
+.tree-node strong { font:20px 'Cormorant Garamond',serif; color:var(--gold2); }
+.tree-node small { color:var(--muted); font-size:8px; margin-top:4px; }
+.tree-line { height:24px; width:1px; background:var(--gold); margin:auto; }
+.tree-help { font-size:10px; color:var(--muted); margin-top:14px; }
+.relationship-list { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:17px; }
+.relationship-item { padding:14px; border:1px solid var(--border); background:var(--panel); }
+.relationship-item small { color:var(--gold); font-size:9px; letter-spacing:1px; display:block; margin-bottom:5px; }
+.relationship-item strong { font:20px 'Cormorant Garamond',serif; font-weight:500; }
+.universe-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.universe-card { padding:23px; background:var(--panel); border:1px solid var(--border); }
+.universe-card h3 { font-size:28px; color:var(--gold2); margin-bottom:8px; }
+.universe-card p { color:var(--muted); font-size:11px; line-height:1.7; }
+.universe-count { color:var(--gold); font-size:9px; margin-top:14px; letter-spacing:1px; }
+.universe-card .btn { margin:12px 7px 0 0; }
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+}
+.modal-backdrop.open { display:flex; }
+.modal { width:100%; max-width:650px; max-height:90vh; overflow:auto; background:#191511; border:1px solid var(--gold); padding:27px; }
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:23px; }
+.modal-header h2 { font-size:34px; color:var(--gold2); }
+.close-btn { background:none; color:var(--muted); border:0; font-size:25px; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.field { margin-bottom:14px; }
+.field.full { grid-column:1/-1; }
+.field label { display:block; color:var(--gold); font-size:9px; letter-spacing:1px; margin-bottom:7px; text-transform:uppercase; }
+textarea { resize:vertical; min-height:85px; }
+.form-note { color:var(--muted); font-size:9px; line-height:1.6; margin-top:5px; }
+.modal-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:14px; }
+.detail-panel { background:var(--panel); border:1px solid var(--border); padding:23px; margin-top:24px; }
+.detail-panel h2 { font-size:35px; color:var(--gold2); }
+.detail-panel p { color:var(--muted); font-size:11px; line-height:1.8; margin:10px 0; }
+.detail-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:15px; }
+.footer {
+  border-top:1px solid var(--border);
+  margin-top:55px;
+  padding-top:18px;
+  color:#756b5d;
+  font-size:9px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+@media(max-width:1000px) {
+  .main { padding:28px 24px; }
+  .character-grid { grid-template-columns:repeat(2,1fr); }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:700px) {
+  .sidebar {
+    width:100%;
+    height:auto;
+    bottom:auto;
+    right:0;
+    padding:10px 14px;
+    position:sticky;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+  .brand { padding:0; border:0; }
+  .brand-name { font-size:27px; }
+  .brand-sub { font-size:8px; }
+  .sidebar .nav-label,.sidebar-bottom { display:none; }
+  .sidebar nav { display:flex; overflow-x:auto; gap:4px; margin-top:10px; }
+  .nav-btn { width:auto; white-space:nowrap; padding:9px 10px; margin:0; font-size:10px; }
+  .nav-icon { display:none; }
+  .app { display:block; }
+  .main { margin:0; width:100%; padding:23px 15px 35px; }
+  .topbar { margin-bottom:28px; }
+  .page-title { font-size:40px; }
+  .hero { padding:27px 20px; }
+  .hero h1 { font-size:47px; }
+  .hero:after { right:8px; font-size:85px; }
+  .character-grid { grid-template-columns:1fr; }
+  .stats { gap:8px; }
+  .stat-card { padding:14px; }
+  .stat-number { font-size:34px; }
+  .universe-grid,.form-grid,.relationship-list { grid-template-columns:1fr; }
+  .field.full { grid-column:auto; }
+  .top-actions .btn { padding:9px; font-size:9px; }
+  .footer { flex-direction:column; }
+  .tree-toolbar { grid-template-columns:1fr; }
+  .tree-node { min-width:115px; padding:11px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-name">A-Yarr.</div>
+    <div class="brand-sub">CHARACTER ARCHIVE</div>
+  </div>
+  <div class="nav-label">MAIN MENU</div>
+  <nav>
+    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span> Overview</button>
+    <button class="nav-btn" data-page="characters"><span class="nav-icon">♙</span> Characters</button>
+    <button class="nav-btn" data-page="family"><span class="nav-icon">♧</span> Family Tree</button>
+    <button class="nav-btn" data-page="universes"><span class="nav-icon">✧</span> Universes</button>
+  </nav>
+  <div class="sidebar-bottom">
+    A-YARR CHARACTERS<br>
+    Every Character Has a Legacy.<br>
+    <span id="sideYear"></span>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="breadcrumb">A-YARR / <span id="breadcrumb">OVERVIEW</span></div>
+    <div class="top-actions">
+      <button class="btn btn-outline" onclick="exportData()">↗ Export</button>
+      <button class="btn" onclick="openCharacterModal()">+ New Character</button>
+    </div>
+  </div>
+
+  <section class="page active" id="dashboard">
+    <div class="hero">
+      <div class="eyebrow">THE WORLD OF ORIGINAL CHARACTERS</div>
+      <h1>Every Character Has a Legacy.</h1>
+      <p>A personal archive of original characters, their stories, families, relationships and the worlds they belong to.</p>
+      <button class="btn" onclick="showPage('characters')">EXPLORE ARCHIVE →</button>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><div class="stat-label">Total Characters</div><div class="stat-number" id="statCharacters">0</div></div>
+      <div class="stat-card"><div class="stat-label">Universes</div><div class="stat-number" id="statUniverses">0</div></div>
+      <div class="stat-card"><div class="stat-label">Families</div><div class="stat-number" id="statFamilies">0</div></div>
+      <div class="stat-card"><div class="stat-label">Generations</div><div class="stat-number" id="statGenerations">0</div></div>
+    </div>
+    <div class="section-head"><h2>Recently Added</h2><button class="btn btn-outline" onclick="showPage('characters')">View All</button></div>
+    <div class="character-grid" id="recentCharacters"></div>
+  </section>
+
+  <section class="page" id="characters">
+    <div class="eyebrow">THE ARCHIVE</div>
+    <h1 class="page-title">Characters</h1>
+    <p class="page-desc">Every individual has a story. Keep their identity, background, family and connections in one place.</p>
+    <div class="toolbar">
+      <input class="search" id="characterSearch" placeholder="Search characters, families or universes..." oninput="renderCharacters()">
+      <button class="btn" onclick="openCharacterModal()">+ Add Character</button>
+    </div>
+    <div class="character-grid" id="allCharacters"></div>
+    <div id="characterDetail"></div>
+  </section>
+
+  <section class="page" id="family">
+    <div class="eyebrow">BLOODLINES & LEGACIES</div>
+    <h1 class="page-title">Family Tree</h1>
+    <p class="page-desc">Explore family connections and generations, organised automatically by universe.</p>
+    <div class="tree-intro">
+      <strong style="color:var(--gold2)">UNIVERSE-BASED FAMILY TREE</strong><br>
+      Add a universe in Universes and it will automatically appear in this menu. Choose a universe to see its characters and family connections. No manual refresh is needed.
+    </div>
+    <div class="tree-toolbar">
+      <select id="treeUniverse" onchange="updateTreeOptions()"><option value="">All Universes</option></select>
+      <select id="treeCharacter" onchange="renderTree()"><option value="">Select a character</option></select>
+      <button class="btn btn-outline" onclick="renderTree()">Refresh</button>
+    </div>
+    <div class="tree-area" id="treeArea"></div>
+    <div id="treeRelationships"></div>
+  </section>
+
+  <section class="page" id="universes">
+    <div class="eyebrow">WORLDS & REALMS</div>
+    <h1 class="page-title">Universes</h1>
+    <p class="page-desc">Different worlds, different histories, countless characters. Create and manage your original universes.</p>
+    <div class="toolbar">
+      <input class="search" id="universeInput" placeholder="Enter a universe name...">
+      <button class="btn" onclick="addUniverse()">+ Add Universe</button>
+    </div>
+    <div class="universe-grid" id="universeGrid"></div>
+  </section>
+
+  <div class="footer">
+    <span>A-YARR CHARACTERS © <span id="footerYear"></span></span>
+    <span>EVERY CHARACTER HAS A LEGACY.</span>
+  </div>
+</main>
+</div>
+
+<div class="modal-backdrop" id="characterModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">New Character</h2>
+      <button class="close-btn" onclick="closeCharacterModal()">×</button>
+    </div>
+    <form id="characterForm" onsubmit="saveCharacter(event)">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <div class="field">
+          <label>Character Name *</label>
+          <input id="charName" required placeholder="Full character name">
+        </div>
+        <div class="field">
+          <label>Title / Nickname</label>
+          <input id="charTitle" placeholder="e.g. The Golden Heir">
+        </div>
+        <div class="field">
+          <label>Universe</label>
+          <select id="charUniverse"></select>
+        </div>
+        <div class="field">
+          <label>Family / Clan</label>
+          <input id="charFamily" placeholder="e.g. House of Aurelia">
+        </div>
+        <div class="field">
+          <label>Generation</label>
+          <input id="charGeneration" placeholder="e.g. First Generation">
+        </div>
+        <div class="field">
+          <label>Role / Status</label>
+          <input id="charRole" placeholder="e.g. Crown Prince">
+        </div>
+        <div class="field full">
+          <label>Parents</label>
+          <select id="charParents" multiple size="4"></select>
+          <div class="form-note">Select one or more parents. On mobile, tap the names you want to select.</div>
+        </div>
+        <div class="field">
+          <label>Spouse</label>
+          <select id="charSpouse"><option value="">No spouse selected</option></select>
+        </div>
+        <div class="field">
+          <label>Character Type</label>
+          <select id="charType">
+            <option>Main Character</option>
+            <option>Supporting Character</option>
+            <option>Antagonist</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Biography / Description</label>
+          <textarea id="charDescription" placeholder="Background, personality, history and abilities..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeCharacterModal()">Cancel</button>
+        <button type="submit" class="btn">Save Character</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = "ayarr_characters_v1";
+const UNIVERSE_KEY = "ayarr_universes_v1";
+
+let characters = readStore(STORAGE_KEY);
+let universes = readStore(UNIVERSE_KEY);
+
+function readStore(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(characters));
+  localStorage.setItem(UNIVERSE_KEY, JSON.stringify(universes));
+}
+
+function id() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
+}
+
+function initial(name) {
+  return String(name || "?").trim().charAt(0).toUpperCase();
+}
+
+function getChar(charId) {
+  return characters.find(c => c.id === charId);
+}
+
+function uniqueFamilies() {
+  return [...new Set(characters.map(c => (c.family || "").trim()).filter(Boolean))];
+}
+
+function uniqueGenerations() {
+  return [...new Set(characters.map(c => (c.generation || "").trim()).filter(Boolean))];
+}
+
+function empty(title, message) {
+  return `<div class="empty"><h3>${esc(title)}</h3><p>${esc(message)}</p></div>`;
+}
+
+/* NAVIGATION */
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === page);
+  });
+
+  $(page).classList.add("active");
+  $("breadcrumb").textContent = page === "family" ? "FAMILY TREE" : page.toUpperCase();
+
+  if (page === "dashboard") renderDashboard();
+  if (page === "characters") renderCharacters();
+  if (page === "family") updateTreeOptions();
+  if (page === "universes") renderUniverses();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+/* CHARACTER CARDS */
+
+function card(c) {
+  return `
+    <article class="character-card" data-character="${esc(c.id)}">
+      <div class="avatar">${esc(initial(c.name))}</div>
+      <h3>${esc(c.name)}</h3>
+      <div class="character-meta">${esc(c.title || c.role || "Original Character")}</div>
+      <p class="character-description">${esc(c.description || "No biography added yet.")}</p>
+      ${c.family ? `<span class="tag">${esc(c.family)}</span>` : ""}
+      ${c.universe ? `<span class="tag">${esc(c.universe)}</span>` : ""}
+    </article>`;
+}
+
+document.addEventListener("click", event => {
+  const characterCard = event.target.closest("[data-character]");
+  if (characterCard) {
+    viewCharacter(characterCard.dataset.character);
+  }
+
+  const treeNode = event.target.closest("[data-tree-character]");
+  if (treeNode) {
+    chooseTreeCharacter(treeNode.dataset.treeCharacter);
+  }
+
+  const universeAction = event.target.closest("[data-universe-action]");
+  if (universeAction) {
+    const name = universeAction.dataset.universe;
+    if (universeAction.dataset.universeAction === "explore") filterUniverse(name);
+    if (universeAction.dataset.universeAction === "delete") deleteUniverse(name);
+  }
+});
+
+/* DASHBOARD */
+
+function renderDashboard() {
+  $("statCharacters").textContent = characters.length;
+  $("statUniverses").textContent = universes.length;
+  $("statFamilies").textContent = uniqueFamilies().length;
+  $("statGenerations").textContent = uniqueGenerations().length;
+
+  const recent = [...characters].reverse().slice(0,3);
+  $("recentCharacters").innerHTML = recent.length
+    ? recent.map(card).join("")
+    : empty("No Characters Yet","Your archive is waiting for its first character.");
+}
+
+/* CHARACTER ARCHIVE */
+
+function renderCharacters() {
+  const query = $("characterSearch").value.toLowerCase();
+
+  const filtered = characters.filter(c =>
+    [c.name,c.title,c.family,c.universe,c.generation,c.role,c.description]
+      .join(" ").toLowerCase().includes(query)
+  );
+
+  $("allCharacters").innerHTML = filtered.length
+    ? filtered.map(card).join("")
+    : empty("No Characters Found","Try another search or create a new character.");
+}
+
+/* CHARACTER FORM */
+
+function openCharacterModal(editId = "") {
+  const editing = Boolean(editId);
+  const character = editing ? getChar(editId) : null;
+
+  $("characterForm").reset();
+  $("editId").value = editId;
+  $("modalTitle").textContent = editing ? "Edit Character" : "New Character";
+
+  updateFormOptions(editId);
+
+  if (character) {
+    $("charName").value = character.name || "";
+    $("charTitle").value = character.title || "";
+    $("charUniverse").value = character.universe || "";
+    $("charFamily").value = character.family || "";
+    $("charGeneration").value = character.generation || "";
+    $("charRole").value = character.role || "";
+    $("charSpouse").value = character.spouse || "";
+    $("charType").value = character.type || "Main Character";
+    $("charDescription").value = character.description || "";
+
+    [...$("charParents").options].forEach(option => {
+      option.selected = (character.parents || []).includes(option.value);
+    });
+  }
+
+  $("characterModal").classList.add("open");
+}
+
+function closeCharacterModal() {
+  $("characterModal").classList.remove("open");
+}
+
+function updateFormOptions(editId = "") {
+  $("charUniverse").innerHTML =
+    `<option value="">No universe selected</option>` +
+    universes.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
+
+  const options = characters
+    .filter(c => c.id !== editId)
+    .map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`)
+    .join("");
+
+  $("charParents").innerHTML = options;
+  $("charSpouse").innerHTML = `<option value="">No spouse selected</option>` + options;
+}
+
+function saveCharacter(event) {
+  event.preventDefault();
+
+  const editId = $("editId").value;
+  const old = editId ? getChar(editId) : null;
+  const parents = [...$("charParents").selectedOptions].map(o => o.value);
+  const spouse = $("charSpouse").value;
+
+  if (parents.includes(editId)) {
+    alert("A character cannot be their own parent.");
+    return;
+  }
+
+  if (spouse === editId) {
+    alert("A character cannot be their own spouse.");
+    return;
+  }
+
+  const data = {
+    id: editId || id(),
+    name: $("charName").value.trim(),
+    title: $("charTitle").value.trim(),
+    universe: $("charUniverse").value,
+    family: $("charFamily").value.trim(),
+    generation: $("charGeneration").value.trim(),
+    role: $("charRole").value.trim(),
+    parents,
+    spouse,
+    type: $("charType").value,
+    description: $("charDescription").value.trim(),
+    createdAt: old ? old.createdAt : new Date().toISOString()
+  };
+
+  if (old) {
+    characters = characters.map(c => c.id === editId ? data : c);
+  } else {
+    characters.push(data);
+  }
+
+  persist();
+  closeCharacterModal();
+  refreshAll();
+
+  if ($("characters").classList.contains("active")) {
+    viewCharacter(data.id);
+  }
+}
+
+/* CHARACTER PROFILE */
+
+function viewCharacter(charId) {
+  const c = getChar(charId);
+  if (!c) return;
+
+  const parents = (c.parents || []).map(getChar).filter(Boolean);
+  const spouse = getChar(c.spouse);
+  const children = characters.filter(ch => (ch.parents || []).includes(charId));
+
+  const siblings = characters.filter(other =>
+    other.id !== charId &&
+    (other.parents || []).some(p => (c.parents || []).includes(p)) &&
+    (c.parents || []).length > 0
+  );
+
+  const relationships = [
+    ...parents.map(x => ({label:"PARENT",name:x.name})),
+    ...siblings.map(x => ({label:"SIBLING",name:x.name})),
+    ...(spouse ? [{label:"SPOUSE",name:spouse.name}] : []),
+    ...children.map(x => ({label:"CHILD",name:x.name}))
+  ];
+
+  $("characterDetail").innerHTML = `
+    <div class="detail-panel">
+      <div class="eyebrow">CHARACTER PROFILE</div>
+      <h2>${esc(c.name)}</h2>
+      <div class="character-meta">${esc(c.title || c.role || "Original Character")}</div>
+      <p>${esc(c.description || "No biography has been written yet.")}</p>
+
+      <div class="relationship-list">
+        <div class="relationship-item"><small>UNIVERSE</small><strong>${esc(c.universe || "Not assigned")}</strong></div>
+        <div class="relationship-item"><small>FAMILY / CLAN</small><strong>${esc(c.family || "Not assigned")}</strong></div>
+        <div class="relationship-item"><small>GENERATION</small><strong>${esc(c.generation || "Not assigned")}</strong></div>
+        <div class="relationship-item"><small>TYPE</small><strong>${esc(c.type || "Not assigned")}</strong></div>
+      </div>
+
+      <div class="section-head"><h2>Relationships</h2></div>
+
+      ${relationships.length
+        ? relationships.map(r => `
+          <div class="relationship-item" style="margin-bottom:7px">
+            <small>${r.label}</small>
+            <strong>${esc(r.name)}</strong>
+          </div>`).join("")
+        : "<p>No family relationships recorded yet.</p>"}
+
+      <div class="detail-actions">
+        <button class="btn" onclick="openCharacterModal('${esc(c.id)}')">Edit Character</button>
+        <button class="btn btn-outline" onclick="selectInTree('${esc(c.id)}')">View Family Tree</button>
+        <button class="btn btn-danger" onclick="deleteCharacter('${esc(c.id)}')">Delete</button>
+      </div>
+    </div>`;
+
+  $("characterDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function deleteCharacter(charId) {
+  const c = getChar(charId);
+  if (!c) return;
+
+  if (!confirm(`Delete ${c.name}? This cannot be undone.`)) return;
+
+  characters = characters
+    .filter(x => x.id !== charId)
+    .map(x => ({
+      ...x,
+      parents:(x.parents || []).filter(p => p !== charId),
+      spouse:x.spouse === charId ? "" : x.spouse
+    }));
+
+  persist();
+  refreshAll();
+  $("characterDetail").innerHTML = "";
+}
+
+/* FAMILY TREE */
+
+function updateTreeOptions() {
+  const universeSelect = $("treeUniverse");
+  const characterSelect = $("treeCharacter");
+
+  const previousUniverse = universeSelect.value;
+  const previousCharacter = characterSelect.value;
+
+  universeSelect.innerHTML =
+    `<option value="">All Universes</option>` +
+    universes.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
+
+  if (universes.includes(previousUniverse)) {
+    universeSelect.value = previousUniverse;
+  }
+
+  const filtered = getTreeCharacters();
+
+  characterSelect.innerHTML =
+    `<option value="">Select a character</option>` +
+    filtered.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+
+  if (filtered.some(c => c.id === previousCharacter)) {
+    characterSelect.value = previousCharacter;
+  }
+
+  renderTree();
+}
+
+function getTreeCharacters() {
+  const universe = $("treeUniverse").value;
+  return universe ? characters.filter(c => c.universe === universe) : characters;
+}
+
+function renderTree() {
+  const universe = $("treeUniverse").value;
+  const select = $("treeCharacter");
+  const previous = select.value;
+  const filtered = getTreeCharacters();
+
+  select.innerHTML =
+    `<option value="">Select a character</option>` +
+    filtered.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+
+  if (filtered.some(c => c.id === previous)) {
+    select.value = previous;
+  }
+
+  const area = $("treeArea");
+  const info = $("treeRelationships");
+  const chosen = getChar(select.value);
+
+  if (!filtered.length) {
+    area.innerHTML = empty("No Characters in This Universe","Add characters and assign them to this universe.");
+    info.innerHTML = "";
+    return;
+  }
+
+  if (!chosen) {
+    area.innerHTML = `
+      <div class="eyebrow">${universe ? esc(universe).toUpperCase() : "ALL UNIVERSES"}</div>
+      <h2 style="font-size:30px;color:var(--gold2);margin-bottom:10px">Choose a Character</h2>
+      <p style="font-size:11px;color:var(--muted)">Select a character above to display their family tree.</p>
+      <div class="tree-row" style="margin-top:25px">
+        ${filtered.slice(0,8).map(c => node(c)).join("")}
+      </div>
+      <p class="tree-help">Select any character card to open their family tree.</p>`;
+    info.innerHTML = "";
+    return;
+  }
+
+  const parents = (chosen.parents || [])
+    .map(getChar)
+    .filter(c => c && (!universe || c.universe === universe));
+
+  let spouse = getChar(chosen.spouse);
+  if (spouse && universe && spouse.universe !== universe) spouse = null;
+
+  const children = characters.filter(c =>
+    (c.parents || []).includes(chosen.id) &&
+    (!universe || c.universe === universe)
+  );
+
+  const siblings = characters.filter(c =>
+    c.id !== chosen.id &&
+    (c.parents || []).some(p => (chosen.parents || []).includes(p)) &&
+    (chosen.parents || []).length > 0 &&
+    (!universe || c.universe === universe)
+  );
+
+  area.innerHTML = `
+    <div class="eyebrow">${universe ? esc(universe).toUpperCase() : "ALL UNIVERSES"}</div>
+
+    <div class="tree-generation">
+      <div class="tree-generation-label">PREVIOUS GENERATION · PARENTS</div>
+      <div class="tree-row">
+        ${parents.length ? parents.map(c => node(c)).join("") : '<span class="tree-help">No parents recorded</span>'}
+      </div>
+    </div>
+
+    <div class="tree-line"></div>
+
+    <div class="tree-generation">
+      <div class="tree-generation-label">SELECTED CHARACTER</div>
+      <div class="tree-row">${node(chosen,true)}</div>
+    </div>
+
+    <div class="tree-line"></div>
+
+    <div class="tree-generation">
+      <div class="tree-generation-label">SPOUSE</div>
+      <div class="tree-row">
+        ${spouse ? node(spouse) : '<span class="tree-help">No spouse recorded</span>'}
+      </div>
+    </div>
+
+    <div class="tree-generation">
+      <div class="tree-generation-label">SIBLINGS</div>
+      <div class="tree-row">
+        ${siblings.length ? siblings.map(c => node(c)).join("") : '<span class="tree-help">No siblings recorded</span>'}
+      </div>
+    </div>
+
+    <div class="tree-line"></div>
+
+    <div class="tree-generation">
+      <div class="tree-generation-label">NEXT GENERATION · CHILDREN</div>
+      <div class="tree-row">
+        ${children.length ? children.map(c => node(c)).join("") : '<span class="tree-help">No children recorded</span>'}
+      </div>
+    </div>
+
+    <p class="tree-help">Tap any character card to view their own family tree.</p>`;
+
+  info.innerHTML = `
+    <div class="section-head"><h2>Family Information</h2></div>
+    <div class="relationship-list">
+      <div class="relationship-item"><small>FAMILY / CLAN</small><strong>${esc(chosen.family || "Not assigned")}</strong></div>
+      <div class="relationship-item"><small>GENERATION</small><strong>${esc(chosen.generation || "Not assigned")}</strong></div>
+      <div class="relationship-item"><small>PARENTS</small><strong>${parents.length}</strong></div>
+      <div class="relationship-item"><small>CHILDREN</small><strong>${children.length}</strong></div>
+    </div>`;
+}
+
+function node(c, selected = false) {
+  return `
+    <div class="tree-node ${selected ? "selected" : ""}" data-tree-character="${esc(c.id)}">
+      <strong>${esc(c.name)}</strong>
+      <small>${esc(c.generation || c.family || c.universe || "CHARACTER")}</small>
+    </div>`;
+}
+
+function chooseTreeCharacter(charId) {
+  $("treeCharacter").value = charId;
+  renderTree();
+}
+
+function selectInTree(charId) {
+  const c = getChar(charId);
+  if (!c) return;
+
+  showPage("family");
+
+  if (c.universe && universes.includes(c.universe)) {
+    $("treeUniverse").value = c.universe;
+  }
+
+  updateTreeOptions();
+  $("treeCharacter").value = charId;
+  renderTree();
+}
+
+/* UNIVERSES */
+
+function addUniverse() {
+  const input = $("universeInput");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Please enter a universe name.");
+    return;
+  }
+
+  if (universes.some(u => u.toLowerCase() === name.toLowerCase())) {
+    alert("This universe already exists.");
+    return;
+  }
+
+  universes.push(name);
+  persist();
+  input.value = "";
+  refreshAll();
+}
+
+function renderUniverses() {
+  const grid = $("universeGrid");
+
+  if (!universes.length) {
+    grid.innerHTML = empty("No Universes Yet","Create your first original universe.");
+    return;
+  }
+
+  grid.innerHTML = universes.map(u => {
+    const count = characters.filter(c => c.universe === u).length;
+
+    return `
+      <div class="universe-card">
+        <div class="eyebrow">WORLD ARCHIVE</div>
+        <h3>${esc(u)}</h3>
+        <p>A world of original characters, stories and legacies.</p>
+        <div class="universe-count">${count} CHARACTER${count === 1 ? "" : "S"}</div>
+        <button class="btn btn-outline" data-universe-action="explore" data-universe="${esc(u)}">Explore Characters</button>
+        <button class="btn btn-danger" data-universe-action="delete" data-universe="${esc(u)}">Delete</button>
+      </div>`;
+  }).join("");
+}
+
+function filterUniverse(name) {
+  showPage("characters");
+  $("characterSearch").value = name;
+  renderCharacters();
+}
+
+function deleteUniverse(name) {
+  if (characters.some(c => c.universe === name)) {
+    alert("This universe still has characters assigned to it. Edit those characters first.");
+    return;
+  }
+
+  if (!confirm(`Delete universe "${name}"?`)) return;
+
+  universes = universes.filter(u => u !== name);
+  persist();
+  refreshAll();
+}
+
+/* EXPORT */
+
+function exportData() {
+  const data = {
+    project:"A-Yarr Characters",
+    exportedAt:new Date().toISOString(),
+    characters,
+    universes
+  };
+
+  const blob = new Blob([JSON.stringify(data,null,2)], {
+    type:"application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "ayarr-characters-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+/* REFRESH */
+
+function refreshAll() {
+  persist();
+  renderDashboard();
+  renderCharacters();
+  renderUniverses();
+  updateFormOptions();
+  updateTreeOptions();
+}
+
+/* INITIALISE */
+
+const year = new Date().getFullYear();
+$("sideYear").textContent = year;
+$("footerYear").textContent = year;
+
+refreshAll();
+</script>
+</body>
+</html>
